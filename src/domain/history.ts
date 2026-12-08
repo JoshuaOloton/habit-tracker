@@ -48,6 +48,13 @@ export function normalizeHistory(history: HabitHistory): NormalizedHistory {
   return { periods, completions: new Set(history.completions) };
 }
 
+/** Archived = the most recent active period has ended. No periods at all is not archived. */
+export function isArchived(history: HabitHistory): boolean {
+  const { periods } = normalizeHistory(history);
+  const latest = periods[periods.length - 1];
+  return latest !== undefined && latest.end !== null;
+}
+
 /**
  * Is `date` a day the habit is expected to be done?
  * v1 has daily habits only, so that means "inside an active period".

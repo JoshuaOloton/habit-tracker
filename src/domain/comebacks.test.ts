@@ -32,9 +32,14 @@ describe('comebacks', () => {
     expect(result.items).toEqual([{ date: '2026-03-15', missedBefore: 13 }]);
   });
 
-  it('counts the first completion after 2+ missed days since creation', () => {
-    const result = comebacks(fromMar1(['2026-03-04']), TODAY);
-    expect(result.items).toEqual([{ date: '2026-03-04', missedBefore: 3 }]);
+  it('does not count the very first completion, however slow the start', () => {
+    expect(comebacks(fromMar1(['2026-03-04']), TODAY).count).toBe(0);
+  });
+
+  it('only counts misses after the first completion', () => {
+    // Mar 1-3 missed (slow start, ignored), done Mar 4, Mar 5-6 missed, done Mar 7.
+    const result = comebacks(fromMar1(['2026-03-04', '2026-03-07']), TODAY);
+    expect(result.items).toEqual([{ date: '2026-03-07', missedBefore: 2 }]);
   });
 
   it('does not count a completion on the creation day', () => {

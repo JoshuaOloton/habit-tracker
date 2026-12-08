@@ -41,7 +41,7 @@ Rule: `src/domain` must never import from React, Expo, Supabase, or anything in 
 1. **Daily habits only for v1.** Every day in a habit's active period is a scheduled day. Specific-weekday and N-per-week schedules come later. Design the engine so a schedule type can be added later, but don't build it now.
 2. **Archiving** stops a habit from being tracked. Archived days are **inactive**, never "missed". A habit can be unarchived; the archived gap still doesn't count as missed.
 3. **Edit window:** users can mark or unmark **today and yesterday only** (in their local timezone). This also covers late-night check-ins (e.g. 12:30am → mark yesterday). No "day starts at" setting.
-4. **Comeback:** a completion on a day immediately preceded by **2 or more consecutive missed** active days.
+4. **Comeback:** a completion on a day immediately preceded by **2 or more consecutive missed** active days. Only misses **after the habit's first completion** count, so a slow start is never a comeback. Archived days are skipped (they don't add to or reset the missed run).
 5. **AI:** no AI tab in v1. A "✨ Describe a habit" button in the create-habit flow and on Today. AI output is a **draft** that the user reviews before anything is saved. The core app must work fully without AI.
 6. **Calendar marks:** completed days show a **filled circle or a checkmark**, chosen by a **user setting**. Never an X.
 7. **Offline:** check-ins must work with no connection and sync later. This is required from day one, not polish.

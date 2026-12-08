@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "daymark",
-    "slug": "daymark",
+    "name": "Habit Tracker",
+    "slug": "habit-tracker",
+    "scheme": "habit-tracker",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -19,7 +20,14 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
+      "bundler": "metro",
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }

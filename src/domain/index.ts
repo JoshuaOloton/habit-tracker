@@ -1,5 +1,6 @@
 export * from './types';
 export { addDays, daysInMonth, diffDays, eachDay, isValidLocalDate, todayInTimeZone } from './dates';
+export { isArchived } from './history';
 export { validateHistory } from './validation';
 export { dayStatus } from './status';
 export { currentStreak, longestStreak } from './streaks';
