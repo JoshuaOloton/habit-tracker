@@ -10,6 +10,18 @@ export function getToday(): LocalDate {
   return todayInTimeZone(new Date(), deviceTimeZone());
 }
 
+/** The year and month (1-12) a LocalDate falls in. */
+export function yearMonthOf(date: LocalDate): { year: number; month: number } {
+  return { year: Number(date.slice(0, 4)), month: Number(date.slice(5, 7)) };
+}
+
+/** "December 2026" for a year and month (1-12), in the device's language. */
+export function formatMonthLabel(year: number, month: number): string {
+  return new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(Date.UTC(year, month - 1, 1)),
+  );
+}
+
 /** "Tuesday, December 8" for a LocalDate, in the device's language. */
 export function formatDayLabel(date: LocalDate): string {
   // Format the day's UTC midnight in UTC, so the device timezone can't shift it to another day.

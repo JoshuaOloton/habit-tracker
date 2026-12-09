@@ -1,13 +1,13 @@
 import { Text, View } from 'react-native';
-import { getMockHabits } from '@/data/mockHabits';
+import { useHabitsStore } from '@/data/useHabitsStore';
 import { comebacks, completionRate, isArchived } from '@/domain';
-import { getToday } from '@/lib/dates';
 import { Card } from '@/ui/Card';
 import { Screen } from '@/ui/Screen';
 
 export function InsightsScreen() {
-  const today = getToday();
-  const habits = getMockHabits(today).filter((h) => !isArchived(h.history));
+  const allHabits = useHabitsStore((s) => s.habits);
+  const today = useHabitsStore((s) => s.today);
+  const habits = allHabits.filter((h) => !isArchived(h.history));
   const thisMonth = { start: `${today.slice(0, 8)}01`, end: today };
 
   return (

@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   addDays,
+  dayOfWeek,
   daysInMonth,
   diffDays,
   eachDay,
   isValidLocalDate,
+  shiftMonth,
   todayInTimeZone,
 } from './dates';
 
@@ -75,6 +77,24 @@ describe('eachDay', () => {
 
   it('returns an empty list when start is after end', () => {
     expect(eachDay('2026-01-02', '2026-01-01')).toEqual([]);
+  });
+});
+
+describe('dayOfWeek', () => {
+  it('returns 0 for Sunday through 6 for Saturday', () => {
+    expect(dayOfWeek('2026-03-01')).toBe(0); // Sunday
+    expect(dayOfWeek('2026-12-09')).toBe(3); // Wednesday
+    expect(dayOfWeek('2024-02-29')).toBe(4); // Thursday (leap day)
+    expect(dayOfWeek('2000-01-01')).toBe(6); // Saturday
+  });
+});
+
+describe('shiftMonth', () => {
+  it('moves by months across year boundaries (month is 1-12)', () => {
+    expect(shiftMonth(2026, 12, 1)).toEqual({ year: 2027, month: 1 });
+    expect(shiftMonth(2026, 1, -1)).toEqual({ year: 2025, month: 12 });
+    expect(shiftMonth(2026, 3, -14)).toEqual({ year: 2025, month: 1 });
+    expect(shiftMonth(2026, 6, 0)).toEqual({ year: 2026, month: 6 });
   });
 });
 

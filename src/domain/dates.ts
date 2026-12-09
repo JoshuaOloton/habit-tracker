@@ -53,6 +53,18 @@ export function daysInMonth(year: number, month: number): number {
   return new Date(Date.UTC(year, month, 0)).getUTCDate();
 }
 
+/** 0 = Sunday … 6 = Saturday (same numbering as JavaScript's getDay). */
+export function dayOfWeek(date: LocalDate): number {
+  return new Date(toUtcMs(date)).getUTCDay();
+}
+
+/** Moves a (year, month 1-12) pair by `delta` months, crossing years as needed. */
+export function shiftMonth(year: number, month: number, delta: number): { year: number; month: number } {
+  // Count months from year 0 so the carry into the year is a single division.
+  const index = year * 12 + (month - 1) + delta;
+  return { year: Math.floor(index / 12), month: (index % 12) + 1 };
+}
+
 /** Every day from `start` to `end`, both inclusive. Empty if start is after end. */
 export function eachDay(start: LocalDate, end: LocalDate): LocalDate[] {
   const days: LocalDate[] = [];
