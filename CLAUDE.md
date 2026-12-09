@@ -47,6 +47,7 @@ Rule: `src/domain` must never import from React, Expo, Supabase, or anything in 
 7. **Offline:** check-ins must work with no connection and sync later. This is required from day one, not polish.
 8. **Navigation v1:** 3 tabs — Today, Habits, Insights (native tabs via `expo-router/native-tabs`).
 9. **Archived habits show their frozen streak** as "paused at N" (the engine's `currentStreak` returns the streak as it was when archived).
+10. **Calendar weeks start on Sunday** (`WEEK_STARTS_ON` in `src/lib/config.ts`; could become a user setting).
 
 ## Domain engine spec (Milestone 1)
 

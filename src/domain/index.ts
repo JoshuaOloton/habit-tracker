@@ -1,5 +1,15 @@
 export * from './types';
-export { addDays, daysInMonth, diffDays, eachDay, isValidLocalDate, todayInTimeZone } from './dates';
+export {
+  addDays,
+  dayOfWeek,
+  daysInMonth,
+  diffDays,
+  eachDay,
+  isValidLocalDate,
+  shiftMonth,
+  todayInTimeZone,
+} from './dates';
+export { canToggle, toggleCompletion } from './checkins';
 export { isArchived } from './history';
 export { validateHistory } from './validation';
 export { dayStatus } from './status';
